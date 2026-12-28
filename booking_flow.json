@@ -1,0 +1,27 @@
+{
+  "name": "Telnyx and ElevenLabs | Dental booking tool",
+  "active": false,
+  "settings": {"executionOrder":"v1","saveDataErrorExecution":"none","saveDataSuccessExecution":"none","saveManualExecutions":false},
+  "nodes": [
+    {
+      "name":"ElevenLabs request", "id":"fc507b90-d8d7-4c56-b92d-3bddb6e45590",
+      "type":"n8n-nodes-base.webhook", "typeVersion":2, "position":[0,0],
+      "webhookId":"af1ca553-b0f6-40a2-b009-72f2f410c94e",
+      "parameters":{"httpMethod":"POST","path":"dental-tool-v1","authentication":"headerAuth","responseMode":"lastNode","responseData":"firstEntryJson","options":{}},
+      "credentials":{"httpHeaderAuth":{"id":"dentalVoiceInput","name":"ElevenLabs demo input"}}
+    },
+    {
+      "name":"Reserve or route to staff", "id":"63548bf6-c6b8-448e-a352-b634e17dc6c6",
+      "type":"n8n-nodes-base.httpRequest","typeVersion":4.2,"position":[280,0],
+      "parameters":{
+        "method":"POST","url":"http://127.0.0.1:8765/reserve",
+        "authentication":"genericCredentialType","genericAuthType":"httpHeaderAuth",
+        "sendBody":true,"specifyBody":"json",
+        "jsonBody":"={{ { request: $json.body.request, slot: $json.body.slot, confirmed: $json.body.confirmed } }}",
+        "options":{"timeout":2500,"redirect":{"redirect":{"followRedirects":false}}}
+      },
+      "credentials":{"httpHeaderAuth":{"id":"dentalToolOutput","name":"Booking demo output"}}
+    }
+  ],
+  "connections":{"ElevenLabs request":{"main":[[{"node":"Reserve or route to staff","type":"main","index":0}]]}}
+}
