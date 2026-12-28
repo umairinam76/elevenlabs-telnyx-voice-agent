@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "required": [
+    "request",
+    "slot",
+    "confirmed"
+  ],
+  "properties": {
+    "request": {
+      "type": "string",
+      "dynamic_variable": "system__conversation_id"
+    },
+    "slot": {
+      "type": "string",
+      "description": "The caller's selected demonstration slot in UTC, read back before confirmation.",
+      "enum": [
+        "2027-01-05T09:00Z",
+        "2027-01-05T09:30Z"
+      ]
+    },
+    "confirmed": {
+      "type": "boolean",
+      "description": "Set true only after explicit confirmation of this exact date, time and zone. Otherwise false."
+    }
+  }
+}
